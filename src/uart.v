@@ -142,10 +142,11 @@ module uart_Tx_fixed #(
             rx_Data       <= 8'd0;
             rx_ready      <= 1'b0;
         end else if (baud_tick) begin
-            rx_ready <= 1'b0;
+            
 
             case (rx_state)
                 RX_IDLE: begin
+                    rx_ready <= 1'b0;
                     rx_sample_cnt <= 4'd0;
                     one_counts    <= 5'd0;
                     if (rx == 1'b0) begin

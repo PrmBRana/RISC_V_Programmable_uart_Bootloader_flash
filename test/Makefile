@@ -5,7 +5,7 @@
 SIM ?= icarus
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = tt_um_prem_uart.v Top.v uart_bootloader.v uart.v 
+PROJECT_SOURCES = tt_um_prem_uart.v Top.v uart_bootloader.v uart.v flash.v 
 
 ifneq ($(GATES),yes)
   # RTL simulation:

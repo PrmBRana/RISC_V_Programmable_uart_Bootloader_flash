@@ -8,15 +8,23 @@ module Top (
     output wire tx
 );
 
-    // Wires to connect UART and bootloader
+    // ==============================
+    // UART wires
+    // ==============================
     wire [7:0] uart_rx_data;
     wire       uart_rx_ready;
     wire [7:0] boot_tx_data;
     wire       boot_tx_start;
     wire       uart_tx_busy;
 
+    // Bootloader <-> Memory wires
+    wire        Write_enable;
+    wire [7:0]  mem_addr;
+    wire [31:0] mem_wdata;
+    wire [31:0] mem_rdata;
+
     // ==============================
-    // Instantiate UART Module
+    // UART module
     // ==============================
     uart_Tx_fixed #(
         .CLK_FREQ(50_000_000),
@@ -37,7 +45,7 @@ module Top (
     );
 
     // ==============================
-    // Instantiate Bootloader Module
+    // Bootloader module
     // ==============================
     uart_bootloader boot_inst (
         .clk(clk),
@@ -45,7 +53,22 @@ module Top (
         .rx_data(uart_rx_data),
         .rx_valid(uart_rx_ready),
         .tx_data(boot_tx_data),
-        .tx_start(boot_tx_start)
+        .tx_start(boot_tx_start),
+        .mem_we(Write_enable),
+        .mem_addr(mem_addr),
+        .mem_wdata(mem_wdata)
+    );
+
+    //===============================
+    // 1KB 32-bit flipflop memory
+    //===============================
+    mem1KB_32bit flipflop(
+        .clk(clk),
+        .reset(reset),
+        .we(Write_enable),
+        .addr(mem_addr),    // connect to bootloader
+        .wdata(mem_wdata),  // connect to bootloader
+        .rdata(mem_rdata)   // optional, for reading
     );
 
 endmodule

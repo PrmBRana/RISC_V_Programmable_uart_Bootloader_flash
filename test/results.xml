@@ -1,6 +1,6 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
-    <property name="random_seed" value="1763637430" />
-    <testcase name="test_uart_bootloader" classname="test" file="/home/prem/asic_tools/RISC_V/RGB/UART_CHECK/test/test.py" lineno="7" time="1.0419952869415283" sim_time_ns="302180.001" ratio_time="290001.3126613661" />
+    <property name="random_seed" value="1764303699" />
+    <testcase name="test_uart_bootloader" classname="test" file="/home/prem/asic_tools/RISC_V/RGB/UART_CHECK/test/test.py" lineno="7" time="19.81546640396118" sim_time_ns="5472280.001" ratio_time="276162.05894129607" />
   </testsuite>
 </testsuites>
